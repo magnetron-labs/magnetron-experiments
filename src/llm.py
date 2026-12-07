@@ -1,11 +1,9 @@
-import re
 import time
 import os
 from pathlib import Path
 from magnetron import Tensor, DType, nn, optim, no_grad, context, sync
 
 import matplotlib
-matplotlib.use("Agg")  # headless: plot is saved to file, not shown
 from matplotlib import pyplot as plt
 
 os.environ['MAG_LOG_LEVEL'] = 'debug'
@@ -24,10 +22,10 @@ n_layers = 6
 n_heads = 6
 lr = 3e-4
 dropout_p = 0.2
-eval_sample_toks = 200  # tokens streamed at each eval
+eval_sample_toks = 0  # tokens streamed at each eval
 final_sample_toks = 1000  # tokens streamed after training
 
-DATA_DIR = Path('/home/mario/Desktop/DilationEngine')
+DATA_DIR = Path('/home/mario/Desktop/magnetron-sdr-radio-transcriber/transcription')
 
 def read_text_file(path: Path) -> str | None:
     try:
@@ -70,7 +68,8 @@ decode = lambda l: ''.join([itos[i] for i in l])
 
 device = context.get_default_device()
 
-data = Tensor(encode(text), dtype=DType.i64).transfer('cpu')
+data = Tensor(encode(text), dtype=DType.i64, device='cpu')
+del text
 n = int(data.numel*0.9)
 train_data = data[:n]
 val_data = data[n:]
@@ -185,6 +184,8 @@ def estimate_loss() -> dict[str, float]:
     return out
 
 def sample(max_toks: int) -> None:
+    if max_toks == 0:
+        return
     model.eval()
     ctx = Tensor.full((1, 1), fill_value=stoi.get('\n', 0), dtype=DType.i64)
     model.gen(ctx, max_toks=max_toks, stream=True)
@@ -238,5 +239,3 @@ ax.plot(range(0, len(train_losses) * eval_interval, eval_interval), val_losses, 
 ax.set(xlabel="Training step", ylabel="Cross-entropy loss")
 ax.grid(alpha=0.25)
 ax.legend(frameon=False)
-fig.savefig('loss.png', dpi=150)
-print('Saved loss plot to loss.png')

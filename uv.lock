@@ -189,17 +189,17 @@ wheels = [
 
 [[package]]
 name = "magnetron"
-version = "0.2.4"
+version = "0.2.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/c7/4a/decaf9b47d33b30f76fa720f1ff52a48e049f977a47ee9ec37d7024a6837/magnetron-0.2.4.tar.gz", hash = "sha256:79fa1523c8f63af3291ecd8e0bc269e27d76a6346a332cdeeb2d3d95cc1e42f3", size = 4634078, upload-time = "2026-12-03T23:07:44.467Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c6/43/70b376eefa8daac4ead597b4176c50cf5d0601926e5a0d6e451972a4cc23/magnetron-0.2.5.tar.gz", hash = "sha256:2cdbcba3235eb2e7f7839b4e5703c3a1b712766c131c040ce7e3a7f2cd49449d", size = 4636709, upload-time = "2026-12-06T11:55:06.119Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/a9/cc0afbebc5a71dbf00fecfdc7156b881bcc6acb63976b2e85c68529f040a/magnetron-0.2.4-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:424593e9336dbc078539eec79f9779bdd38e627414c4306cbaa9f47e30db6a12", size = 37062287, upload-time = "2026-12-03T23:07:42.121Z" },
+    { url = "https://files.pythonhosted.org/packages/29/c7/6e63f09ac4508cae65250006f971e9a1c432f14eb2aaeb5a7474a8d7bb7f/magnetron-0.2.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:02929754a7c7fd152e6b8c35ca1a6f6ad02f65f7c7e549611d9207be864590f0", size = 37028242, upload-time = "2026-12-06T11:55:03.498Z" },
 ]
 
 [[package]]
 name = "magnetron-experiments"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "magnetron" },
     { name = "matplotlib" },
@@ -207,7 +207,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "magnetron", specifier = ">=0.2.4" },
+    { name = "magnetron", specifier = ">=0.2.5" },
     { name = "matplotlib", specifier = ">=3.11.2" },
 ]
 
