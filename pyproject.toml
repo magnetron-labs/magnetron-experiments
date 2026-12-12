@@ -8,6 +8,15 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "huggingface-hub>=2.6.0",
     "magnetron>=0.2.5",
+    "magnetron-models",
     "matplotlib>=3.11.2",
+    "pyarrow>=26.0.1",
+    "rich>=15.0.0",
+    "ruff>=0.17.7",
+    "tokenizers>=0.23.3",
 ]
+
+[tool.uv.sources]
+magnetron-models = { git = "https://github.com/magnetron-labs/magnetron-models" }
